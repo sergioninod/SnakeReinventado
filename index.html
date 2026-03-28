@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Reinventado 3D - AI Controlled</title>
+    <!-- Vía CDN importamos Supabase, TensorFlow y Teachable Machine -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script
+        src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+    <!-- Estilos de la aplicación -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Background Design Elements -->
+    <div class="bg-shape circle-1"></div>
+    <div class="bg-shape circle-2"></div>
+
+    <div class="container">
+        <!-- Auth Section -->
+        <section id="auth-section" class="glass-panel slide-up">
+            <h1>Snake <span>Reinventado</span></h1>
+            <p>Juega al clásico Snake con inteligencia artificial (Teachable Machine) detectando tus movimientos en la
+                cámara.</p>
+
+            <div class="auth-box">
+                <input type="text" id="username" placeholder="Tu Nombre" />
+                <input type="password" id="password" placeholder="Tu Contraseña" />
+                <div class="auth-buttons">
+                    <button id="btn-login" class="btn primary">Iniciar Sesión</button>
+                    <button id="btn-register" class="btn secondary">Registrarse</button>
+                </div>
+                <p id="auth-message" class="message"></p>
+            </div>
+        </section>
+
+        <!-- Dashboard Section (Menu & Ranking) -->
+        <section id="dashboard-section" class="glass-panel hidden">
+            <header class="dash-header">
+                <h2>Bienvenido, <span id="user-display">Jugador</span> <span class="badge">PRO</span></h2>
+                <button id="btn-logout" class="btn small danger">Cerrar Sesión</button>
+            </header>
+
+            <div class="dashboard-grid">
+                <!-- Play Area -->
+                <div class="dash-card play-card">
+                    <h3>¡Prepárate para Jugar!</h3>
+                    <p>Necesitas activar tu cámara para que la Inteligencia Artificial detecte tus movimientos.</p>
+                    <button id="btn-init-camera" class="btn glow">Encender Cámara & Iniciar TM</button>
+                    <button id="btn-start-game" class="btn primary hidden">¡Jugar Ahora!</button>
+                    <p id="system-status" class="status-indicator">Sistema inactivo</p>
+                </div>
+
+                <!-- Ranking Area -->
+                <div class="dash-card ranking-card">
+                    <h3>🏆 Ranking Global</h3>
+                    <ul id="ranking-list" class="list">
+                        <li>Cargando...</li>
+                    </ul>
+                </div>
+
+                <!-- History Area -->
+                <div class="dash-card history-card">
+                    <h3>📜 Tu Historial</h3>
+                    <ul id="history-list" class="list">
+                        <li>Cargando...</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Game Section -->
+        <section id="game-section" class="hidden">
+            <div class="game-container">
+                <!-- Left Panel (Camera + Stats) -->
+                <div class="game-side-panel glass-panel">
+                    <div class="stat-box">
+                        <h4>Puntaje</h4>
+                        <div id="score" class="score-display">0</div>
+                    </div>
+
+                    <div class="camera-feed">
+                        <h4>Visión IA</h4>
+                        <!-- Container para el video inyectado por teachable machine -->
+                        <div id="webcam-container"></div>
+                    </div>
+
+                    <div class="ai-status">
+                        <h4>Detección</h4>
+                        <div id="ai-prediction" class="prediction-badge">Esperando...</div>
+                    </div>
+
+                    <button id="btn-end-game" class="btn danger">Terminar Partida</button>
+                </div>
+
+                <!-- Right Panel (Canvas Game) -->
+                <div class="canvas-wrapper">
+                    <!-- Efecto de overlay para game over, etc. -->
+                    <div id="game-overlay" class="game-overlay hidden">
+                        <h2 id="overlay-msg">Game Over</h2>
+                        <button id="btn-restart-game" class="btn glow">Jugar de Nuevo</button>
+                    </div>
+                    <canvas id="game-canvas" width="600" height="600"></canvas>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
